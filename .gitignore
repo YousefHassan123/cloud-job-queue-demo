@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.egg-info/
+.coverage
+.env
+.api.log
+.api-error.log
+.worker.log
+.worker-error.log

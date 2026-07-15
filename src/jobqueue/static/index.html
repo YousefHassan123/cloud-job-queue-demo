@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CircuitNorth Queue Console</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CircuitNorth queue home">
+      <span class="brand-mark">CN</span>
+      <span>CircuitNorth <small>Report Queue</small></span>
+    </a>
+    <a class="docs-link" href="/docs">API docs</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Operations console</p>
+        <h1>Background report jobs</h1>
+        <p>Submit retail reports, follow processing state, and recover dead-letter jobs.</p>
+      </div>
+      <span class="health"><i></i> Service online</span>
+    </section>
+
+    <section class="metrics" id="metrics" aria-label="Queue metrics"></section>
+
+    <div class="workspace">
+      <section class="panel submit-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">New workload</p>
+            <h2>Submit report</h2>
+          </div>
+        </div>
+        <form id="job-form">
+          <label>Report type
+            <select name="report_type">
+              <option value="sales_summary">Sales summary</option>
+              <option value="inventory_risk">Inventory risk</option>
+              <option value="customer_value">Customer value</option>
+              <option value="category_margin">Category margin</option>
+            </select>
+          </label>
+          <div class="date-grid">
+            <label>Start date<input type="date" name="start_date" value="2026-01-01" required></label>
+            <label>End date<input type="date" name="end_date" value="2026-03-31" required></label>
+          </div>
+          <label>Failure simulation
+            <select name="failure_mode">
+              <option value="none">No failure</option>
+              <option value="transient">Transient retry</option>
+              <option value="permanent">Dead-letter path</option>
+            </select>
+          </label>
+          <button type="submit">Queue report</button>
+          <p id="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel jobs-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Live workload</p>
+            <h2>Recent jobs</h2>
+          </div>
+          <button class="icon-button" id="refresh" title="Refresh jobs" aria-label="Refresh jobs">&#8635;</button>
+        </div>
+        <div id="jobs" class="jobs"></div>
+      </section>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
